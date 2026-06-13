@@ -10,15 +10,19 @@
     <script>
         const showarea = document.getElementById('showarea');
         const products = [
-            {name:"Laptop", price:999},
-            {name:"Mouse", price:25},
-            {name:"Keyboard", price:150},
-            {name:"Speaker", price:200}
-        ];
-        const priceTags = products.map(product =>{
+            {name: "Laptop", price: 999},
+            {name: "Mouse", price: 25},
+            {name: "Keyboard", price: 150},
+            {name: "Speaker", price: 200}
+                        ];
+        /* const priceTags = products.map(product =>{
             return `${product.name}: $${product.price*2} <br>`;
         });
-            showarea.innerHTML = priceTags;
+            showarea.innerHTML = priceTags.join(""); */
+        const premium = products.filter(product =>{
+            return product.price > 50;
+        });
+        showarea.innerHTML += 'Premium Items are: ' + premium.map(product =>product.name).join(', ');
     </script>
 </body>
 </html>
