@@ -6,7 +6,7 @@
     <title>Student Result System</title>
 </head>
 <body>
-    <p>
+<!--     <p>
         🎯 Goal <br>
 
 Building a system where I: <br><br>
@@ -15,6 +15,43 @@ Building a system where I: <br><br>
 2. Store them in an array of objects<br>
 3. Filter students based on different conditions<br>
 4. Display formatted results in HTML
-    </p>
+    </p> -->
+<input type="text" id="studName" placeholder="Enter your name">
+<input type="text" id="courName" placeholder="Enter course name">
+<input type="text" id="studScore" placeholder="Enter your score">
+<button id="addStud">Add Student</button>
+<button id="showStud">Show Student</button>
+<h4 id=""><ol id="showarea"></ol></h4>
+
+    <script>
+        const students = [];
+            const studName = document.getElementById('studName');
+            const courName = document.getElementById('courName');
+            const studScore = document.getElementById('studScore');
+            const addStud = document.getElementById('addStud');
+            const showStud = document.getElementById('showStud');
+            const showarea = document.getElementById('showarea');
+
+            addStud.addEventListener('click', () => {
+                const studentName = studName.value;
+                const courseName = courName.value;
+                const studentScore = Number(studScore.value);
+
+                students.push({name: studentName, course: courseName, score: studentScore});
+
+                studName.value = "";
+                courName.value = "";
+                studScore.value = "";
+
+            });
+
+            showStud.addEventListener('click', () => {
+            studentFilter =  students
+                    .filter(student => student.score > 60 && student.course === "math");
+                        studentFilter.forEach(student => {
+                            showarea.innerHTML += `<li>${student.name} - ${student.course} - ${student.score} </li>`
+                        });     
+                });
+    </script>
 </body>
 </html>
