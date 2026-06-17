@@ -5,24 +5,250 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Map and filter Method in JS</title>
 </head>
-<body>
-    <h2 id="showarea"></h2>
+    <body>
+<!-- <input type="text" id="name" placeholder="Student Name">
+<input type="number" id="score" placeholder="Score">
+
+<button id="addBtn">Add Student</button>
+<button id="showBtn">Show Passed Students</button>
+    <div id="showarea"></div> -->
+
+    <!--  <input type="text" id="personName" placeholder="Enter your name">
+    <input type="number" id="personAge" placeholder="Enter your age">
+    <button id="addPerson">Add Person</button>
+    <button id="showPerson">Show Person</button> -->
+    <!-- <input type="text" id="productName" placeholder="Enter product name">
+    <input type="number" id="productPrice" placeholder="Enter the price">
+    <button id="addPro">Add product</button>
+    <button id="showPro">Show Product</button> 
+    <h1>Expensive Products are:</h1>    -->
+<!--     <input type="text" id="bookTitle" placeholder="Enter book title">
+    <input type="text" id="bookAvailability" placeholder="Enter Availability">
+    <button id="addBtn">Add Book</button>
+    <button id="showBtn">Ckeck Availability</button> -->
+<!--     <input type="text" id="empName" placeholder="Enter your name">
+    <input type="text" id="empDep" placeholder="Enter your department">
+    <input type="number" id="empSalary" placeholder="Enter your salary">
+    <button id="addEmp">Add Employee</button>
+    <button id="showEmp">Show Employee</button> -->
+    <div id="showarea"></div>
+
     <script>
-        const showarea = document.getElementById('showarea');
-        const products = [
+        // const showarea = document.getElementById('showarea');
+/*         const products = [
             {name: "Laptop", price: 999},
             {name: "Mouse", price: 25},
             {name: "Keyboard", price: 150},
             {name: "Speaker", price: 200}
                         ];
-        /* const priceTags = products.map(product =>{
+            const priceTags = products.map(product =>{
             return `${product.name}: $${product.price*2} <br>`;
         });
-            showarea.innerHTML = priceTags.join(""); */
+            showarea.innerHTML = priceTags.join("");
         const premium = products.filter(product =>{
             return product.price > 50;
         });
         showarea.innerHTML += 'Premium Items are: ' + premium.map(product =>product.name).join(', ');
-    </script>
-</body>
+
+ */             //Challenge 1: Doubling the number value using map
+/*             const nums = [1, 2, 3, 4, 5];
+                const doubled = nums.map(num =>{
+                    return num*2;
+                });
+                showarea.innerHTML = doubled.join(', ' );
+ */
+                //Challenge 2: Convert Names to Uppercase
+                /*  const names = ["gutema", "anole", "fira"];
+                const capital = names.map(name => {
+                    return `Mr. ` + name.toUpperCase();
+                });
+                showarea.innerHTML = capital; */
+
+                //Challenge 3: Extract Property From Objects
+
+                /* const students = [{name: "John", age: 20},
+                                    {name: "Mary", age: 21},
+                                    {name: "David", age: 22}
+                                ];
+                const studentsName = students.map(studName => {
+                    return studName.name;
+                });
+                showarea.innerHTML = studentsName.join(', '); */
+
+                //Challenge 4: Keep Only Even Numbers
+/* 
+                const nums = [1, 2, 3, 4, 5, 6];
+                const evenNum = nums.filter(even =>{
+                    return even % 2 === 0;
+                });
+                showarea.innerHTML = evenNum.join(', '); */
+
+                //Challenge 5: Keep Scores Above 70
+/* 
+                const scores = [40, 60, 75, 80, 90];
+                const passed = scores.filter(pass =>{
+                    return pass > 70;
+                });
+                showarea.innerHTML = passed.join(', ') */
+
+                //Challenge 6: Adults Only
+/* 
+                const ages = [12, 18, 25, 14, 30]
+                const adults = ages.filter(adult =>{
+                    return adult >=18;
+                });
+                showarea.innerHTML = adults.join(', '); */
+
+                //Challenge 7: Filter Objects
+/* 
+                const students = [
+                    {name: "John", passed: false},
+                    {name: "Mary", passed: true},
+                    {name: "David", passed: true}
+                ];
+                const goodStudents = students.filter(pass =>{
+                    return pass.passed === true;
+                });
+                const studentNames= goodStudents.map(best=>{
+                    return best.name
+                });
+                studentNames.forEach(name => {
+                    showarea.innerHTML += `<ul><li>${name}</li></ul>`;
+                });
+ */
+                //Challenge 8: Combine filter() and map()
+
+/*                 const students = [{name: "John", score: 80}, 
+
+                                    {name: "Mary", score: 50}, 
+                                    {name: "David", score: 90}];
+                const bestStudent = students.filter(bestStud =>{
+                    return bestStud.score > 60;
+                });
+                const best = bestStudent.map(passed =>{
+                    return `<li>${passed.name}</li>`
+                });
+                showarea.innerHTML += `<ul>${best.join("")}</ul>`; */
+                //Challenge 9: Accepting user input and Combine filter() and map()
+/*             const students = [];
+        const nameInput = document.getElementById("name");
+        const scoreInput = document.getElementById('score');
+        const addBtn = document.getElementById('addBtn');
+        const showBtn = document.getElementById('showBtn');
+
+            addBtn.addEventListener('click', () =>{
+                const name = nameInput.value;
+                const score = scoreInput.value;
+
+            students.push({name: name, score: score});
+            nameInput.value = "";
+            scoreInput.value = "";
+
+            console.log(students);
+            });
+
+            showBtn.addEventListener('click', () =>{
+
+                const passedStudents = students.filter(student => student.score > 60).map(student => student.name);
+
+            showarea.innerHTML = "<ul>" + passedStudents.map(name => `<li>${name}</li>`).join("") + "</ul>";
+            }); */
+        
+                //Challenge 10: Employees with High Salary (Combine filter() and map())
+
+            /*     const peoples = [];
+
+            const personName = document.getElementById('personName');
+            const personAge = document.getElementById('personAge');
+            const addPerson = document.getElementById('addPerson');
+            const showPerson = document.getElementById('showPerson');
+            const showarea = document.querySelector('.showarea');
+
+            addPerson.addEventListener('click',() => {
+                
+                const name = personName.value;
+                const age = personAge.value;
+
+                peoples.push({name: name, age: age});
+                personName.value = "";
+                personAge.value  = "";
+            });
+
+            showPerson.addEventListener('click', () =>{
+                const passedInfo = peoples.filter(people => people.age > 18).map(people => people)
+
+                passedInfo.forEach(people => showarea.innerHTML = ("<ul>" + "<li>" + people.name + " - "  + people.age + "</li>" + "</ul>"));}); */
+/*         const products = [];
+            const productName = document.getElementById('productName');
+            const productPrice = document.getElementById('productPrice');
+            const addPro = document.getElementById('addPro');
+            const showPro = document.getElementById('showPro');
+            const showarea = document.getElementById('showarea');
+
+            addPro.addEventListener('click', () =>{
+                const name = productName.value;
+                const price = productPrice.value;
+
+                products.push({name: name, price: price});
+
+                productName.value = "";
+                productPrice.value = "";
+
+            });
+
+            showPro.addEventListener('click', () =>{
+                const passedPro = products.filter(product => product.price > 100).map(product => product);
+
+                passedPro.forEach(product => showarea.innerHTML += "<ul>" + "<li>" + product.name + " - " + product.price + "</li>" + "</ul>");
+            }); */
+/*             const bookStore = [];
+            const bookTitle = document.getElementById('bookTitle');
+            const bookAvailability = document.getElementById('bookAvailability');
+            const addBtn = document.getElementById('addBtn');
+            const showBtn = document.getElementById('showBtn');
+            const showarea = document.getElementById('showarea');
+            addBtn.addEventListener('click', () =>{
+                const bookname = bookTitle.value;
+                const availability = bookAvailability.value === "true";
+
+                bookStore.push({title: bookname, isAvailability: availability});
+                bookTitle.value = "";
+                bookAvailability.value = "";
+            });
+            showBtn.addEventListener('click', () =>{
+                const passedValue = bookStore.filter(book=>book.isAvailability === true).map(book=>book.title);
+                passedValue.forEach(title => showarea.innerHTML += title);
+            }) */
+                //Challenge 11: EEmployee Salary Manager 
+/*             const employees = [];
+
+            const empName = document.getElementById('empName');
+            const empDep = document.getElementById('empDep');
+            const empSalary = document.getElementById('empSalary');
+
+            const addEmp = document.getElementById('addEmp');
+            const showEmp = document.getElementById('showEmp');
+            const showarea = document.getElementById('showarea');
+
+            addEmp.addEventListener('click', () => {
+                const employeeName  = empName.value;
+                const employeeDepartment = empDep.value;
+                const employeeSalary = empSalary.value;
+
+                employees.push({name: employeeName, department: employeeDepartment, salary: employeeSalary});
+
+                empName.value = "";
+                empDep.value = "";
+                empSalary.value = "";
+            });
+        
+            showEmp.addEventListener('click', () => {
+                const passedInfo = employees.filter(employee => employee.salary > 10000).map(employee => employee.name);
+
+                passedInfo.forEach(name => showarea.innerHTML += "<ul>" + "<li>" + name +  "</li>" + "</ul>" + "<br>");
+            }); */
+
+
+        </script>
+    </body>
 </html>
